@@ -6,12 +6,9 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.Gson;
 
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
-import java.util.TimeZone;
 
 import io.reactivex.Observable;
 import io.reactivex.ObservableEmitter;
@@ -79,7 +76,8 @@ public class HistoryRepository {
                                             r.setType(msg.getType());
                                             r.setIcon(history.getIcon());
                                             r.setBotLanguage(msg.getBotLanguage());
-                                            long timeMillis = r.getTimeInMillis(msg.getCreatedOn(), true);
+                                            long timeMillis = msg.getCreatedTimeMillis();
+                                            r.setCreatedInMillis(timeMillis);
                                             r.setFormattedDate(DateUtils.formattedSentDateV6(context, timeMillis));
                                             r.setTimeStamp(r.prepareLocaleTimeStamp(context, timeMillis));
                                             r.setFromAgent(msg.isA());
@@ -90,7 +88,8 @@ public class HistoryRepository {
                                         r.setType(msg.getType());
                                         r.setIcon(history.getIcon());
                                         r.setBotLanguage(msg.getBotLanguage());
-                                        long timeMillis = r.getTimeInMillis(msg.getCreatedOn(), true);
+                                        long timeMillis = msg.getCreatedTimeMillis();
+                                        r.setCreatedInMillis(timeMillis);
                                         r.setFormattedDate(DateUtils.formattedSentDateV6(context, timeMillis));
                                         r.setTimeStamp(r.prepareLocaleTimeStamp(context, timeMillis));
                                         r.setFromAgent(msg.isA());
@@ -101,17 +100,11 @@ public class HistoryRepository {
                                         BotRequest botRequest = getBotRequest(msg);
                                         if (botRequest == null) continue;
 
-                                        long cTime = Objects.requireNonNull(DateUtils.isoFormatter.parse(msg.getCreatedOn())).getTime() + TimeZone.getDefault().getRawOffset() + TimeZone.getDefault().getDSTSavings();
-                                        String createdTime = DateUtils.isoFormatter.format(new Date(cTime));
-                                        botRequest.setCreatedOn(createdTime);
-                                        try {
-                                            long timeMillis = botRequest.getTimeInMillis(msg.getCreatedOn(), true);
-                                            botRequest.setCreatedInMillis(timeMillis);
-                                            botRequest.setFormattedDate(DateUtils.formattedSentDateV6(context, timeMillis));
-                                            botRequest.setTimeStamp(botRequest.prepareLocaleTimeStamp(context, timeMillis));
-                                        } catch (ParseException e) {
-                                            throw new RuntimeException(e);
-                                        }
+                                        long timeMillis = msg.getCreatedTimeMillis();
+                                        botRequest.setCreatedOn(DateUtils.isoFormatter.format(new Date(timeMillis)));
+                                        botRequest.setCreatedInMillis(timeMillis);
+                                        botRequest.setFormattedDate(DateUtils.formattedSentDateV6(context, timeMillis));
+                                        botRequest.setTimeStamp(botRequest.prepareLocaleTimeStamp(context, timeMillis));
                                         msgs.add(botRequest);
 
                                     } catch (Exception e) {
@@ -204,9 +197,7 @@ public class HistoryRepository {
                                         String jsonPayload = gson.toJson(botPayLoad);
 
                                         BotRequest botRequest = gson.fromJson(jsonPayload, BotRequest.class);
-                                        long cTime = Objects.requireNonNull(DateUtils.isoFormatter.parse(msg.getCreatedOn())).getTime() + TimeZone.getDefault().getRawOffset() + TimeZone.getDefault().getDSTSavings();
-                                        String createdTime = DateUtils.isoFormatter.format(new Date(cTime));
-                                        botRequest.setCreatedOn(createdTime);
+                                        botRequest.setCreatedOn(DateUtils.isoFormatter.format(new Date(msg.getCreatedTimeMillis())));
                                         msgs.add(botRequest);
 
                                     } catch (Exception e) {
