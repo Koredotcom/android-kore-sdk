@@ -1,6 +1,11 @@
 package kore.botssdk.models;
 
+import com.google.gson.JsonElement;
+import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
+
+import kore.botssdk.utils.DateUtils;
 
 /**
  * Created by Ramachandra Pradeep on 03-Oct-18.
@@ -18,6 +23,9 @@ public class BotHistoryMessage {
     private String orgId;
     private String tN;
     private String createdOn;
+    // Server epoch millis of the message. Kept as JsonElement so an unexpected type can never break history parsing.
+    @SerializedName("timestampValue")
+    private JsonElement timestampValue;
     private Integer v;
     private String resourceid;
     private String lmodifiedBy;
@@ -155,5 +163,32 @@ public class BotHistoryMessage {
 
     public void setBotLanguage(String botLanguage) {
         this.botLanguage = botLanguage;
+    }
+
+    /**
+     * Epoch millis of the server "timestampValue" field, or 0 if it is absent or not numeric.
+     */
+    public long getTimestampValue() {
+        try {
+            if (timestampValue != null && timestampValue.isJsonPrimitive() && timestampValue.getAsJsonPrimitive().isNumber()) {
+                return timestampValue.getAsLong();
+            }
+        } catch (Exception ignored) {
+        }
+        return 0L;
+    }
+
+    /**
+     * Message time in epoch millis: the server "timestampValue" when present, otherwise "createdOn" parsed as UTC.
+     * Never throws; falls back to the current time if neither value is usable.
+     */
+    public long getCreatedTimeMillis() {
+        long ts = getTimestampValue();
+        if (ts > 0) return ts;
+        try {
+            return DateUtils.parseUtcIsoMillis(createdOn);
+        } catch (Exception e) {
+            return System.currentTimeMillis();
+        }
     }
 }

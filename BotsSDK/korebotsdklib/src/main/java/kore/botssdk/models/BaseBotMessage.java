@@ -5,7 +5,6 @@ import android.content.Context;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
-import java.util.TimeZone;
 
 import kore.botssdk.utils.DateUtils;
 
@@ -65,7 +64,7 @@ public abstract class BaseBotMessage {
 
     public long getTimeInMillis(String timeStamp, boolean timezoneModifiedRequired) throws ParseException {
         if (timeStamp == null || timeStamp.isEmpty()) return System.currentTimeMillis();
-        return isoFormatter.parse(timeStamp).getTime() + ((timezoneModifiedRequired) ? TimeZone.getDefault().getRawOffset() + TimeZone.getDefault().getDSTSavings() : 0);
+        return timezoneModifiedRequired ? DateUtils.parseUtcIsoMillis(timeStamp) : isoFormatter.parse(timeStamp).getTime();
     }
 
     public void setCreatedInMillis(long createdInMillis) {

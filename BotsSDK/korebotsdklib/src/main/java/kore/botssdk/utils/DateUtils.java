@@ -41,9 +41,29 @@ public class DateUtils {
     private static final Format dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ENGLISH);
     private static final Format dynamicDate = new SimpleDateFormat(BotResponse.DATE_FORMAT, Locale.ENGLISH);
 
+    private static final ThreadLocal<SimpleDateFormat> utcIsoFormatter = new ThreadLocal<SimpleDateFormat>() {
+        @Override
+        protected SimpleDateFormat initialValue() {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.ENGLISH);
+            sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+            return sdf;
+        }
+    };
+
+    /**
+     * Parses a server ISO-8601 UTC timestamp (e.g. "2026-11-30T10:00:00.000Z") into epoch millis.
+     * Interprets the value as UTC, so the result is correct in every timezone, with or without DST.
+     */
+    public static long parseUtcIsoMillis(String timeStamp) throws ParseException {
+        if (timeStamp == null || timeStamp.isEmpty()) throw new ParseException("Empty timestamp", 0);
+        Date date = Objects.requireNonNull(utcIsoFormatter.get()).parse(timeStamp);
+        if (date == null) throw new ParseException("Unparseable timestamp: " + timeStamp, 0);
+        return date.getTime();
+    }
+
     public static String getTimeStamp(String timeStamp, boolean timezoneModifiedRequired) throws ParseException {
         if (timeStamp == null || timeStamp.isEmpty()) return "";
-        long timeStampMillis = isoFormatter.parse(timeStamp).getTime() + ((timezoneModifiedRequired) ? TimeZone.getDefault().getRawOffset() + TimeZone.getDefault().getDSTSavings() : 0);
+        long timeStampMillis = timezoneModifiedRequired ? parseUtcIsoMillis(timeStamp) : isoFormatter.parse(timeStamp).getTime();
         return getTimeStamp(timeStampMillis);
     }
 
