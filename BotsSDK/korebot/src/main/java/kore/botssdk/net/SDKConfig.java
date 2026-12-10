@@ -16,6 +16,7 @@ import kore.botssdk.fragment.header.BaseHeaderFragment;
 import kore.botssdk.websocket.BotStatusListener;
 import kore.botssdk.models.BotResponse;
 import kore.botssdk.models.BrandingModel;
+import kore.botssdk.utils.LogUtils;
 
 public class SDKConfig {
     private static BaseContentFragment customContentFragment = null;
@@ -181,5 +182,17 @@ public class SDKConfig {
 
     public static boolean isLinkifyPhoneNumbers() {
         return SDKConfiguration.OverrideKoreConfig.linkifyPhoneNumbers;
+    }
+
+    /**
+     * Turns SDK logs on or off, including HTTP request and response logs. Off by default.
+     * Sensitive headers such as Authorization are always redacted.
+     */
+    public static void enableLogs(boolean enable) {
+        LogUtils.enableLog(enable);
+    }
+
+    public static boolean isLogsEnabled() {
+        return LogUtils.isEnabled();
     }
 }
