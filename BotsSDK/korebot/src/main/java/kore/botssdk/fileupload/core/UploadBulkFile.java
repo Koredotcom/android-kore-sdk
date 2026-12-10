@@ -354,8 +354,6 @@ public class UploadBulkFile implements Work, FileTokenListener, ChunkUploadListe
 
             LogUtils.d(LOG_TAG, "M#####The chunk number is " + dataCount);
 
-            LogUtils.d(LOG_TAG, "***********AccessToken in SendMergeSignal**********" + accessToken);
-
             outputStream = httpsURLConnection.getOutputStream();
             dataOutputStream = new DataOutputStream(outputStream);
             addFormField(dataOutputStream, "totalChunks", String.valueOf(dataCount));

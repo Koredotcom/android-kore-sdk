@@ -19,7 +19,6 @@ import kore.botssdk.net.SDKConfiguration.Server;
 import okhttp3.Dispatcher;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
-import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Converter;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
@@ -50,8 +49,7 @@ public class RestBuilder {
     }
 
     private static OkHttpClient getClient(){
-        HttpLoggingInterceptor interceptor = new HttpLoggingInterceptor();
-        interceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+        HttpLogInterceptor interceptor = new HttpLogInterceptor();
 
         Dispatcher dispatcher = new Dispatcher();
         dispatcher.setMaxRequests(1);

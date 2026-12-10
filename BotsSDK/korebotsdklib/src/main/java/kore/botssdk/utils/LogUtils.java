@@ -6,7 +6,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class LogUtils {
-    static boolean LOG = true;
+    // Off by default so release builds do not log. Turn on with SDKConfig.enableLogs(true).
+    static boolean LOG = false;
     private static final Logger logger = Logger.getLogger(LogUtils.class.getName());
     public static void enableLog(boolean enable) {
         LOG = enable;
