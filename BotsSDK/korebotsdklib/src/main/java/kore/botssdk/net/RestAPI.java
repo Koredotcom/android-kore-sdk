@@ -35,14 +35,14 @@ public interface RestAPI {
     /**
      * Login Service
      **/
-    @POST("/api/oAuth/token")
+    @POST("api/oAuth/token")
     Call<RestResponse.LoginResponse> loginUser(@Body HashMap<String, Object> userCredentials);
 
-    @POST("/api/oAuth/token")
+    @POST("api/oAuth/token")
     Call<KoreLoginResponse> loginNormalUser(@Body HashMap<String, Object> userCredentials);
 
     // Get JWT Token
-    @POST("/api" + URL_VERSION + "/users/jwttoken")
+    @POST("api" + URL_VERSION + "/users/jwttoken")
     Call<JWTTokenResponse> getJWTToken(@Header("Authorization") String token, @Body HashMap<String, Object> body);
 
     // Get JWT Token
@@ -50,11 +50,11 @@ public interface RestAPI {
     Call<TokenResponseModel> getTokenJWT(@Body HashMap<String, Object> body);
 
     // Get JWT Token
-    @POST("/api/users/sts")
+    @POST("api/users/sts")
     Call<RestResponse.JWTTokenResponse> getJWTToken(@Header("Authorization") String token);
 
     //Getting jwt grant
-    @POST("/api/oAuth/token/jwtgrant")
+    @POST("api/oAuth/token/jwtgrant")
     Call<RestResponse.BotAuthorization> jwtGrant(@Body HashMap<String, Object> jwtToken);
 
 //    //Getting jwt grant Anonymous
@@ -62,10 +62,10 @@ public interface RestAPI {
 //    RestResponse.BotAuthorization jwtGrantAnonymous(@Body HashMap<String,Object> jwtToken);
 
     //Getting rtm URL
-    @POST("/api/rtm/start")
+    @POST("api/rtm/start")
     Call<RestResponse.RTMUrl> getRtmUrl(@Header("Authorization") String token, @Body HashMap<String, Object> optParameterBotInfo);
 
-    @POST("/api/rtm/start")
+    @POST("api/rtm/start")
     Call<RestResponse.RTMUrl> getRtmUrl(@Header("Authorization") String token, @Body HashMap<String, Object> optParameterBotInfo, @Query("isReconnect") boolean isReconnect);
 
     //Get Market Streams
@@ -74,7 +74,7 @@ public interface RestAPI {
 
     //Subscribe to Push notification
 //    api/public/streams/st-7ed00fac-d947-59aa-a76e-ea25d58c80fa/sdknotifications/subscribe'
-    @POST("/api/users/{userId}/sdknotifications/subscribe")
+    @POST("api/users/{userId}/sdknotifications/subscribe")
     Call<ResponseBody> subscribeForPushNotification(@Path("userId") String userId, @Header("Authorization") String token, @Body HashMap<String, Object> req);
 
     //Unsubscribe to Push notification
@@ -82,13 +82,13 @@ public interface RestAPI {
             "Content-type: application/json",
             "X-HTTP-Method-Override:DELETE"
     })
-    @POST("/api/users/{userId}/sdknotifications/unsubscribe")
+    @POST("api/users/{userId}/sdknotifications/unsubscribe")
     Call<ResponseBody> unSubscribeForPushNotification(@Path("userId") String userId, @Header("Authorization") String token, @Body HashMap<String, Object> body);
 
 //    @GET("/api" + URL_VERSION + "/botmessages/rtm")
 //    Call<BotHistory> getHistory(@Header("Authorization") String token, @Query("botId") String botId, @Query("limit") int limit, @Query("msgId") String msgId, @Query("direction") int forward);
 
-    @GET("/api" + URL_VERSION + "/botmessages/rtm")
+    @GET("api" + URL_VERSION + "/botmessages/rtm")
     Call<BotHistory> getBotHistory(@Header("Authorization") String token, @Query("botId") String botId, @Query("limit") int limit, @Query("offset") int offset, @Query("forward") boolean forward);
 
     // Get JWT Token
@@ -102,7 +102,7 @@ public interface RestAPI {
     @POST("chatbot/v2/webhook/{streamId}")
     Call<WebHookResponseDataModel> sendWebHookMessage(@Path("streamId") String streamId, @Header("Authorization") String token, @Body HashMap<String, Object> body);
 
-    @GET("/api/chathistory/{streamId}/ivr?")
+    @GET("api/chathistory/{streamId}/ivr?")
     Call<BotHistory> getWebHookBotHistory(@Header("Authorization") String token, @Path("streamId") String streamId, @Query("botId") String botId, @Query("limit") int limit, @Query("offset") int offset);
 
     @GET("api/botmeta/{streamId}")

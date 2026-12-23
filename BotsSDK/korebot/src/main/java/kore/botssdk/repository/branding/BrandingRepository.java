@@ -86,7 +86,7 @@ public class BrandingRepository {
                             Type avtiveThemeType = new TypeToken<BrandingNewModel>() {
                             }.getType();
                             BrandingNewModel brandingNewModel = gson.fromJson(resp, avtiveThemeType);
-                            if (brandingNewModel != null) {
+                            if (brandingNewModel != null && brandingNewModel.getV3() != null) {
                                 BrandingV3Model brandingNewDos = brandingNewModel.getV3();
                                 try {
                                     BrandingModel brandingModel = new BrandingModel();
