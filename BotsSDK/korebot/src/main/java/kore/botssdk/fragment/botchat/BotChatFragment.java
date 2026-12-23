@@ -39,6 +39,7 @@ import java.util.Objects;
 
 import kore.botssdk.R;
 import kore.botssdk.activity.GenericWebViewActivity;
+import kore.botssdk.activity.NewBotChatActivity;
 import kore.botssdk.bot.BotClient;
 import kore.botssdk.dialogs.TemplateBottomSheetFragment;
 import kore.botssdk.event.KoreEventCenter;
@@ -489,21 +490,22 @@ public class BotChatFragment extends Fragment implements BotChatViewListener, Co
                         activityCloseListener.onChatBotMinimized();
                     }
             }
-
         };
 
-        AlertDialog dialog = new AlertDialog.Builder(requireActivity())
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity())
                 .setMessage(R.string.close_or_minimize)
                 .setCancelable(false)
-                .setPositiveButton(R.string.minimize, dialogClickListener)
                 .setNegativeButton(R.string.close, dialogClickListener)
-                .setNeutralButton(R.string.cancel, dialogClickListener)
-                .create();
+                .setNeutralButton(R.string.cancel, dialogClickListener);
 
+        if (SDKConfiguration.OverrideKoreConfig.showMinimizeInCloseAlertDialog) {
+            builder.setPositiveButton(R.string.minimize, dialogClickListener);
+        }
+
+        AlertDialog dialog = builder.create();
         dialog.show();
 
-        if(SDKConfiguration.getRegular() != null)
-        {
+        if (SDKConfiguration.getRegular() != null) {
             // 1️⃣ Set message font
             TextView messageView = dialog.findViewById(android.R.id.message);
             if (messageView != null) {

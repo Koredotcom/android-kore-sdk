@@ -363,6 +363,8 @@ public class SDKConfiguration {
         public static boolean showHeader = true;
         /** Show the minimize control in the SDK chat header. */
         public static boolean showHeaderMinimize = true;
+        /** Show the minimize button in the SDK chat close alert dialog. */
+        public static boolean showMinimizeInCloseAlertDialog = true;
         /** Match the Android status bar color to the chat header background. */
         public static boolean updateStatusBarColor = true;
     }

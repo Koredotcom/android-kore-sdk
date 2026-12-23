@@ -702,14 +702,17 @@ public class NewBotChatActivity extends BotAppCompactActivity implements BotChat
             }
         };
 
-        AlertDialog dialog = new AlertDialog.Builder(NewBotChatActivity.this)
+        AlertDialog.Builder builder = new AlertDialog.Builder(NewBotChatActivity.this)
                 .setMessage(R.string.close_or_minimize)
                 .setCancelable(false)
-                .setPositiveButton(R.string.minimize, dialogClickListener)
                 .setNegativeButton(R.string.close, dialogClickListener)
-                .setNeutralButton(R.string.cancel, dialogClickListener)
-                .create();
+                .setNeutralButton(R.string.cancel, dialogClickListener);
 
+        if (SDKConfiguration.OverrideKoreConfig.showMinimizeInCloseAlertDialog) {
+            builder.setPositiveButton(R.string.minimize, dialogClickListener);
+        }
+
+        AlertDialog dialog = builder.create();
         dialog.show();
 
         if (SDKConfiguration.getRegular() != null) {

@@ -109,6 +109,10 @@ public class SDKConfig {
         SDKConfiguration.OverrideKoreConfig.showHeaderMinimize = isShowHeaderMinimize;
     }
 
+    public static void setIsShowMinimizeInCloseAlertDialog(boolean showMinimizeInCloseAlertDialog) {
+        SDKConfiguration.OverrideKoreConfig.showMinimizeInCloseAlertDialog = showMinimizeInCloseAlertDialog;
+    }
+
     public static void setBotStatusUpdateListener(BotStatusListener botStatusListener) {
         SDKConfiguration.Server.setBotStatusListener(botStatusListener);
     }
